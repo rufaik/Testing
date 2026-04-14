@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>City Weather</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card">
+        <h1>Enter a city</h1>
+        <p>Get the current weather with an icon.</p>
+
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <form action="/weather" method="post" class="weather-form">
+          <label for="city">City name</label>
+          <input id="city" name="city" type="text" placeholder="e.g. Lagos, London" autofocus />
+          <button type="submit">Show weather</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

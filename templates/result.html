@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather result</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card weather-result">
+        <header>
+          <h1>{{ weather.city }}, {{ weather.country }}</h1>
+          <p>{{ weather.description }}</p>
+        </header>
+
+        <div class="weather-card">
+          <img src="{{ weather.icon_url }}" alt="{{ weather.description }} icon" />
+          <div class="weather-values">
+            <strong>{{ weather.temperature }}°C</strong>
+            <span>Feels like {{ weather.feels_like }}°C</span>
+            <span>Humidity: {{ weather.humidity }}%</span>
+          </div>
+        </div>
+
+        <a class="back-link" href="/">Search another city</a>
+      </section>
+    </main>
+  </body>
+</html>
